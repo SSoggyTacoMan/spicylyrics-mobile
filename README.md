@@ -18,9 +18,6 @@
 </div>
 
 > [!NOTE]
-> **This is Spicy Remote**, a personal build whose lyrics also follow Spotify playing on another device, through Spotify's Web API. [What's different, setup and builds](docs/spicy-remote.md). Everything below is about the original app, and its downloads don't include this.
-
-> [!NOTE]
 > **Looking for the offline music player?** The earlier Spicy Player, which plays your own music files, now lives at [Spicy Player (old)](https://github.com/TheX24/spicy-player-old). It is no longer developed.
 
 ## What it is
@@ -33,6 +30,7 @@ An Android lyrics screen for music playing in *another* app. It follows the acti
 | **Many sources** | Spicy Lyrics, LRCLIB, AMLL TTML DB, Unison, LRCMux and lrc.red on by default; more are opt-in. |
 | **Native and light** | Kotlin and Jetpack Compose. Under 1% of a CPU core in the background. |
 | **Works with your player** | Spotify and any other player that exposes an Android MediaSession. |
+| **Spotify on other devices** | Optional: connect your own Spotify developer app and the lyrics follow a computer, TV or speaker. [Setup](docs/spotify-devices.md). |
 
 > [!IMPORTANT]
 > Early development. The interface and provider availability may change, and releases are prereleases. Check the notes before installing.
@@ -89,6 +87,8 @@ Out of the box, Spicy Lyrics Mobile asks [Spicy Lyrics](https://spicylyrics.org)
 
 Every other lyrics source (QQ Music, NetEase, Kugou, Kuwo, RMM Revival, Genius, YouTube transcripts) is off until you switch it on in Settings → Sources. Before one is switched on for the first time, the app says who it asks and what it sends: the song's title and artist, and for some, its album or length. The same goes for human romanizations, which ask Genius. No account or device details go to any of them. Release year, which asks Spotify, is off by default too. Two things are on by default and can be turned off in Settings → Now Playing: animated covers, which ask Apple's iTunes search for the album, and Spotify Canvas on the cover stage and the big cover, which sends the track's Spotify ID to Spicy Lyrics' Canvas service (spicylyrics.org) to ask Spotify for it.
 
+Spotify on other devices is off until you connect it in Settings → Advanced. It then asks Spotify's Web API what your account is playing, and sends your play, pause, skip and seek, while the lyrics are on screen. The sign-in stays on your phone. [Details](docs/spotify-devices.md#privacy).
+
 Translation is off until you turn it on, and asks first. It sends the lyric lines, the target language and, if you set one for the song, the song's language to Google Translate's free web service, or to DeepL with your own API key. With human translations on (the default), it also sends the song's title and artist to Genius and reads its lyrics pages. Your DeepL key and your consent stay on this device; translation settings are part of settings backups. Usage stats only count translation as listed under them, never what was translated.
 
 </details>
@@ -131,8 +131,6 @@ The Spicy Lyrics provider needs a publishable `sl_pk_` client key. Copy `.env.ex
 <summary><b>Releases and CI</b></summary>
 
 <br>
-
-This repository builds Spicy Remote with a workflow of its own and makes no releases: see [Build it](docs/spicy-remote.md#build-it). The rest of this section is about the original.
 
 Pull requests and pushes to `main` or `dev` build a debug APK, run unit tests and lint, and keep the APK as a short-lived Actions artifact. These builds use no repository secrets.
 

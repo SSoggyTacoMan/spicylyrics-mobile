@@ -65,7 +65,7 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
     private val mutableChangelog = MutableStateFlow<ChangelogState>(ChangelogState.Idle)
     val changelog: StateFlow<ChangelogState> = mutableChangelog.asStateFlow()
 
-    val enabled: Boolean get() = !BuildConfig.DEBUG && BuildConfig.SELF_UPDATE
+    val enabled: Boolean get() = !BuildConfig.DEBUG
 
     init {
         viewModelScope.launch {

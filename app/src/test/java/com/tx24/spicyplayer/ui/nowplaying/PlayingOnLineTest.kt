@@ -67,12 +67,12 @@ class PlayingOnLineTest {
     }
 
     @Test fun leadsWithSpotifyThenNamesTheDevice() {
-        val line = playingOn("MacBook Air van Maaren", headerAlpha = null) { opened++ }
+        val line = playingOn("Living Room MacBook Air", headerAlpha = null) { opened++ }
         val spotify = RuntimeEnvironment.getApplication().getString(R.string.spotify)
-        assertEquals("MacBook Air van Maaren", line.text)
-        assertEquals("MacBook Air van Maaren", line.short)
+        assertEquals("Living Room MacBook Air", line.text)
+        assertEquals("Living Room MacBook Air", line.short)
         show(line)
-        compose.onNodeWithText("MacBook Air van Maaren").assertIsDisplayed().assert(hasClickAction()).performClick()
+        compose.onNodeWithText("Living Room MacBook Air").assertIsDisplayed().assert(hasClickAction()).performClick()
         compose.onNodeWithContentDescription(spotify).assertIsDisplayed()
         assertEquals(1, opened)
         shoot("playing-on-full")
@@ -81,8 +81,8 @@ class PlayingOnLineTest {
     @Test fun aNarrowLineKeepsTheLogoAndEllipsizesTheNameIfNeeded() {
         val spotify = RuntimeEnvironment.getApplication().getString(R.string.spotify)
         width = 180.dp
-        show(playingOn("MacBook Air van Maaren", headerAlpha = null) {})
-        compose.onNodeWithText("MacBook Air van Maaren").assertIsDisplayed()
+        show(playingOn("Living Room MacBook Air", headerAlpha = null) {})
+        compose.onNodeWithText("Living Room MacBook Air").assertIsDisplayed()
         compose.onNodeWithContentDescription(spotify).assertIsDisplayed()
         shoot("playing-on-short")
     }

@@ -29,7 +29,6 @@ Read these only when the task calls for them:
 
 - `docs/architecture.md`: before working inside a layer (session tracking, backend, sources, normalisation, rendering, UI).
 - `docs/settings.md`: before adding or changing a setting.
-- `docs/spicy-remote.md`: what this repository adds (following Spotify on other devices), its workflow, and what to check before merging.
 - `docs/releases.md`: when asked to make a release. Tagged builds produce signed APK GitHub prereleases, and they double as the changelog.
 
 ## Release announcements

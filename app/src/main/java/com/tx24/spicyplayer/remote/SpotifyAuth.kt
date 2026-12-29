@@ -16,7 +16,7 @@ import okhttp3.Request
 import okio.ByteString.Companion.encodeUtf8
 import okio.ByteString.Companion.toByteString
 
-internal const val SPOTIFY_REDIRECT = "spicyremote://callback"
+internal const val SPOTIFY_REDIRECT = "spicylyrics://callback"
 
 /** The preferences with the Client ID and the sign-in. Never in a settings backup. */
 internal const val SPOTIFY_STORE = "spotify_remote"

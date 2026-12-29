@@ -1,7 +1,5 @@
 # Releases and changelog
 
-> This is how the original app is released. Spicy Remote has its own workflow and no release tags: see [Spicy Remote](spicy-remote.md#build-it).
-
 GitHub Releases are the changelog. Releases are signed Android APK prereleases. GitHub Actions creates one only when a `v<versionName>` tag is pushed. CI artifacts from ordinary commits are debug APKs and are not releases.
 
 ## One-time setup

@@ -43,7 +43,6 @@ android {
             "SPOTIFY_CLIENT_ID must be the 32-character client ID, not the secret's line or a URL"
         }
         buildConfigField("String", "SPOTIFY_CLIENT_ID", "\"$spotifyClientId\"")
-        buildConfigField("boolean", "SELF_UPDATE", "true")
     }
 
     buildTypes {
@@ -74,15 +73,6 @@ android {
             matchingFallbacks += "release"
             resValue("string", "app_name", "Spicy Lyrics Mobile Profile")
         }
-        create("remote") {
-            initWith(getByName("release"))
-            applicationIdSuffix = ".remote"
-            versionNameSuffix = "-remote"
-            matchingFallbacks += "release"
-            resValue("string", "app_name", "Spicy Remote")
-            buildConfigField("boolean", "USAGE_STATS", "false")
-            buildConfigField("boolean", "SELF_UPDATE", "false")
-        }
     }
 
     val releaseStore = System.getenv("ANDROID_RELEASE_KEYSTORE")
@@ -96,7 +86,6 @@ android {
             }
         }
         buildTypes.getByName("release").signingConfig = signingConfigs.getByName("release")
-        buildTypes.getByName("remote").signingConfig = signingConfigs.getByName("release")
     }
 
     // Android logging/clock calls are no-ops in JVM tests, so provider code runs there unchanged.

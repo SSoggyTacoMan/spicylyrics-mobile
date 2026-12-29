@@ -32,7 +32,7 @@ class SpotifyAuthTest {
         assertEquals("/authorize", url.encodedPath)
         assertEquals("code", url.queryParameter("response_type"))
         assertEquals(CLIENT_ID, url.queryParameter("client_id"))
-        assertEquals("spicyremote://callback", url.queryParameter("redirect_uri"))
+        assertEquals("spicylyrics://callback", url.queryParameter("redirect_uri"))
         assertEquals("user-read-playback-state user-modify-playback-state", url.queryParameter("scope"))
         assertEquals("S256", url.queryParameter("code_challenge_method"))
         assertEquals(pkceChallenge(pending.verifier), url.queryParameter("code_challenge"))
@@ -87,13 +87,13 @@ class SpotifyAuthTest {
         val pending = begin()
         store.expired = true
         spotify.answer(200, """{"access_token":"a","expires_in":3600,"refresh_token":"r"}""")
-        assertEquals(SignIn.Done, auth.finish("spicyremote://callback?code=c%2B1&state=${pending.state}"))
+        assertEquals(SignIn.Done, auth.finish("spicylyrics://callback?code=c%2B1&state=${pending.state}"))
         assertEquals(SpotifyTokens(CLIENT_ID, "a", NOW + 3_600_000, "r", NOW), store.tokens)
         assertNull(store.pending)
         assertFalse(store.expired)
         assertEquals(
             mapOf(
-                "grant_type" to "authorization_code", "code" to "c+1", "redirect_uri" to "spicyremote://callback",
+                "grant_type" to "authorization_code", "code" to "c+1", "redirect_uri" to "spicylyrics://callback",
                 "client_id" to CLIENT_ID, "code_verifier" to pending.verifier,
             ),
             spotify.form(0),
@@ -102,27 +102,27 @@ class SpotifyAuthTest {
 
     @Test fun wrongStateIsRejected() = runBlocking {
         begin()
-        assertEquals(SignIn.Ignored, auth.finish("spicyremote://callback?code=c&state=other"))
+        assertEquals(SignIn.Ignored, auth.finish("spicylyrics://callback?code=c&state=other"))
         assertEquals(0, spotify.requests.size)
         assertNull(store.tokens)
     }
 
     @Test fun answerWithoutASignInIsIgnored() = runBlocking {
-        assertEquals(SignIn.Ignored, auth.finish("spicyremote://callback?code=c&state=s"))
-        assertEquals(SignIn.Ignored, auth.finish("spicyremote://callback"))
+        assertEquals(SignIn.Ignored, auth.finish("spicylyrics://callback?code=c&state=s"))
+        assertEquals(SignIn.Ignored, auth.finish("spicylyrics://callback"))
     }
 
     @Test fun deniedIsNotSignedIn() = runBlocking {
         val pending = begin()
-        assertEquals(SignIn.Declined, auth.finish("spicyremote://callback?error=access_denied&state=${pending.state}"))
+        assertEquals(SignIn.Declined, auth.finish("spicylyrics://callback?error=access_denied&state=${pending.state}"))
         assertNull(store.tokens)
         assertNull(store.pending)
     }
 
     @Test fun failedExchangeIsNotSignedIn() = runBlocking {
         spotify.answer(400, """{"error":"invalid_grant"}""").noNetwork()
-        assertEquals(SignIn.Failed, auth.finish("spicyremote://callback?code=c&state=${begin().state}"))
-        assertEquals(SignIn.Offline, auth.finish("spicyremote://callback?code=c&state=${begin().state}"))
+        assertEquals(SignIn.Failed, auth.finish("spicylyrics://callback?code=c&state=${begin().state}"))
+        assertEquals(SignIn.Offline, auth.finish("spicylyrics://callback?code=c&state=${begin().state}"))
         assertNull(store.tokens)
     }
 

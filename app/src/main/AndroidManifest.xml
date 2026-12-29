@@ -54,7 +54,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="spicyremote" android:host="callback" />
+                <data android:scheme="spicylyrics" android:host="callback" />
             </intent-filter>
         </activity>
 
