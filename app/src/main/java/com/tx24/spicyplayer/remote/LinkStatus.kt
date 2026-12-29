@@ -49,16 +49,16 @@ internal fun RemoteLink.status(clock: (Long) -> String): LinkStatus? = when (thi
 }
 
 /**
- * What the lyrics screen says in place of lyrics while no song is on: a title and an explanation.
- * Null when Spotify Connect has nothing to do with it.
+ * What the lyrics screen adds under "Waiting for a song" when the other devices can't be followed.
+ * Null while there's nothing to fix: Spotify Connect is an extra, and the screen waits for any player.
  */
-internal fun RemoteLink.idleNotice(clock: (Long) -> String): Pair<String, String>? = when (this) {
-    is RemoteLink.Connected -> if (song == null && !checking) "Waiting for a song" to NOTHING_PLAYING else null
-    RemoteLink.Offline -> status(clock)?.let { it.title to it.description }
-    is RemoteLink.Paused -> status(clock)?.let { "Lyrics paused until ${clock(untilMs)}" to it.description }
-    RemoteLink.Expired -> "Sign in to Spotify again" to "Your Spotify sign-in ended. $IN_SETTINGS"
-    RemoteLink.Refused, RemoteLink.BadClient -> status(clock)?.let { it.title to "Lyrics can't follow your other devices until that's fixed. $IN_SETTINGS" }
-    RemoteLink.NotSetUp, RemoteLink.Waiting, RemoteLink.Declined, is RemoteLink.Failed -> null
+internal fun RemoteLink.idleHint(clock: (Long) -> String): String? = when (this) {
+    RemoteLink.Offline -> "Can't reach Spotify, so your other devices aren't followed."
+    is RemoteLink.Paused -> "Spotify's request limit was reached. Your other devices are followed again at ${clock(untilMs)}."
+    RemoteLink.Expired -> "Your Spotify sign-in ended. $IN_SETTINGS"
+    RemoteLink.Refused -> "Spotify refused this account. $IN_SETTINGS"
+    RemoteLink.BadClient -> "Spotify doesn't know this Client ID. $IN_SETTINGS"
+    is RemoteLink.Connected, RemoteLink.NotSetUp, RemoteLink.Waiting, RemoteLink.Declined, is RemoteLink.Failed -> null
 }
 
 private const val NOTHING_PLAYING = "Nothing is playing. Start a song in Spotify on any device."

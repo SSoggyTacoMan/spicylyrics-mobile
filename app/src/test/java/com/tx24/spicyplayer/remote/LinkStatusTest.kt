@@ -15,6 +15,7 @@ internal val ALL_LINKS = listOf(
     RemoteLink.Failed(SignInFailure.Offline),
     RemoteLink.Failed(SignInFailure.NoBrowser),
     RemoteLink.Connected(null, "", "", playing = false, checking = true),
+                RemoteLink.Connected(null, "", "", playing = false),
     RemoteLink.Connected(null, "", "", playing = false),
     RemoteLink.Connected("High and Dry", "Radiohead", "MacBook Pro", playing = true),
     RemoteLink.Connected("High and Dry", "Radiohead", "MacBook Pro", playing = false),
@@ -49,11 +50,11 @@ class LinkStatusTest {
 
     @Test fun saysWhenItGoesOn() {
         assertEquals("Paused until 16:40", RemoteLink.Paused(1).status(clock)?.title)
-        assertEquals("not the music", "Lyrics paused until 16:40", RemoteLink.Paused(1).idleNotice(clock)?.first)
+        assertEquals(true, RemoteLink.Paused(1).idleHint(clock)?.endsWith("again at 16:40."))
     }
 
     @Test fun theLyricsScreenExplainsOnlyWhatKeepsItEmpty() {
-        val silent = ALL_LINKS.filter { it.idleNotice(clock) == null }
+        val silent = ALL_LINKS.filter { it.idleHint(clock) == null }
         assertEquals(
             listOf(
                 RemoteLink.NotSetUp, RemoteLink.Waiting, RemoteLink.Declined,
@@ -67,6 +68,6 @@ class LinkStatusTest {
     }
 
     @Test fun problemsToFixPointToSettings() = listOf(RemoteLink.Expired, RemoteLink.Refused, RemoteLink.BadClient).forEach {
-        assertTrue(it.toString(), "Settings › Advanced" in it.idleNotice(clock)!!.second)
+        assertTrue(it.toString(), "Settings › Advanced" in it.idleHint(clock)!!)
     }
 }

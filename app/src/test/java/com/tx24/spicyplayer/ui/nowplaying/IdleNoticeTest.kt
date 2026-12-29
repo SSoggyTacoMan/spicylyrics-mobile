@@ -22,7 +22,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.dp
 import com.tx24.spicyplayer.remote.ALL_LINKS
 import com.tx24.spicyplayer.remote.RemoteLink
-import com.tx24.spicyplayer.remote.idleNotice
+import com.tx24.spicyplayer.remote.idleHint
 import com.tx24.spicyplayer.ui.components.LocalUiAnimations
 import java.io.File
 import org.junit.Rule
@@ -60,19 +60,15 @@ class IdleNoticeTest {
             link = state
             compact = false
             compose.waitForIdle()
-            val notice = state.idleNotice { "irrelevant" }
-            when {
-                notice == null -> compose.onNodeWithText("Waiting for a song").assertExists("$state")
-                state !is RemoteLink.Paused -> {
-                    compose.onNodeWithText(notice.first).assertExists("$state")
-                    compose.onNodeWithText(notice.second).assertExists("$state")
-                }
-            }
-            if (notice != null || state == RemoteLink.NotSetUp) shoot("lyrics-${state.name}")
+            val hint = state.idleHint { "irrelevant" }
+            compose.onNodeWithText("Waiting for a song").assertExists("$state")
+            // A wait's hint has its own clock time on screen.
+            if (hint != null && state !is RemoteLink.Paused) compose.onNodeWithText(hint).assertExists("$state")
+            if (hint != null || state == RemoteLink.NotSetUp) shoot("lyrics-${state.name}")
             compact = true
             compose.waitForIdle()
-            if (notice != null) {
-                compose.onAllNodesWithText(notice.second).assertCountEquals(0)
+            if (hint != null) {
+                compose.onAllNodesWithText(hint).assertCountEquals(0)
                 shoot("floating-${state.name}")
             }
         }
