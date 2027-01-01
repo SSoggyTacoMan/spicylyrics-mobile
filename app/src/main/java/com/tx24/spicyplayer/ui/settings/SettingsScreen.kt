@@ -775,7 +775,7 @@ private fun HomeGroups(state: PlayerUiState, settings: AppSettings, updater: Upd
             ).joinToString(),
         ) { onOpen(SettingsPage.Device) }
         GroupDivider()
-        GroupRow(Icons.Rounded.Tune, SettingsPage.Advanced.title, "Spotify on other devices, cache and diagnostics") { onOpen(SettingsPage.Advanced) }
+        GroupRow(Icons.Rounded.Tune, SettingsPage.Advanced.title, "Spotify Connect, cache and diagnostics") { onOpen(SettingsPage.Advanced) }
     }
     Spacer(Modifier.height(SpicySpacing.S6))
     AboutCard(state, updater, settings)
